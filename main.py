@@ -17,7 +17,9 @@ MAX_CHARS = 200
 def main() -> None:
     assert chr(10) not in ENTRY, "entry must be exactly one line"
     assert len(ENTRY) <= MAX_CHARS, f"entry is {len(ENTRY)} chars, limit {MAX_CHARS}"
-    Path("entry.txt").write_text(ENTRY + chr(10), encoding="utf-8")
+    output = Path("/output/entry.txt")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(ENTRY + chr(10), encoding="utf-8")
     print(ENTRY)
 
 
